@@ -1,0 +1,89 @@
+=== LAB10: SECURE GROUP MULTICAST & ABAC (LOCAL DEMO) ===
+[KEY_SERVER] LKH tree initialized: 8 leaves, 7 initial members, h=3.
+[CLIENT_1] TCP connection opened, membership=True.
+[CLIENT_2] TCP connection opened, membership=True.
+[CLIENT_3] TCP connection opened, membership=True.
+[CLIENT_4] TCP connection opened, membership=True.
+[CLIENT_5] TCP connection opened, membership=True.
+[CLIENT_6] TCP connection opened, membership=True.
+[CLIENT_7] TCP connection opened, membership=True.
+
+[DEMO 1] Old multicast BEFORE a new member joins.
+[ABAC_ENGINE] ALLOW member=CLIENT_1 role=Publisher action=SEND time=10:00
+[KEY_SERVER] AES-256-GCM multicast at epoch=0, delivered to 7 members.
+[CLIENT_1] AES-GCM DECRYPT OK: "Thong bao cu - truoc luc CLIENT_8 tham gia".
+[CLIENT_2] AES-GCM DECRYPT OK: "Thong bao cu - truoc luc CLIENT_8 tham gia".
+[CLIENT_3] AES-GCM DECRYPT OK: "Thong bao cu - truoc luc CLIENT_8 tham gia".
+[CLIENT_4] AES-GCM DECRYPT OK: "Thong bao cu - truoc luc CLIENT_8 tham gia".
+[CLIENT_5] AES-GCM DECRYPT OK: "Thong bao cu - truoc luc CLIENT_8 tham gia".
+[CLIENT_6] AES-GCM DECRYPT OK: "Thong bao cu - truoc luc CLIENT_8 tham gia".
+[CLIENT_7] AES-GCM DECRYPT OK: "Thong bao cu - truoc luc CLIENT_8 tham gia".
+
+[DEMO 2] Client 8 JOIN -> LKH bottom-up rekey (3 levels).
+[CLIENT_8] TCP connection opened, membership=False.
+[KEY_SERVER] CLIENT_8 JOIN: h=3, encrypted blocks=3, TCP recipients=7.
+[KEY_SERVER] JOIN REKEY node=7, encrypted under old key of node=7
+[KEY_SERVER] JOIN REKEY node=3, encrypted under old key of node=3
+[KEY_SERVER] JOIN REKEY node=1, encrypted under old key of node=1
+[CLIENT_1] REKEY JOIN: updated path nodes [1], epoch=1.
+[CLIENT_8] JOIN success. Fresh keys loaded, epoch=1.
+[CLIENT_3] REKEY JOIN: updated path nodes [1], epoch=1.
+[CLIENT_5] REKEY JOIN: updated path nodes [3, 1], epoch=1.
+[CLIENT_6] REKEY JOIN: updated path nodes [3, 1], epoch=1.
+[CLIENT_7] REKEY JOIN: updated path nodes [7, 3, 1], epoch=1.
+[CLIENT_2] REKEY JOIN: updated path nodes [1], epoch=1.
+[CLIENT_4] REKEY JOIN: updated path nodes [1], epoch=1.
+[SECURITY] New member attempts to read previously recorded multicast:
+[CLIENT_8] AES-GCM tag rejected: cannot decrypt ciphertext from epoch 0.
+
+[DEMO 3] AES-256-GCM multicast after JOIN.
+[ABAC_ENGINE] ALLOW member=CLIENT_1 role=Publisher action=SEND time=10:00
+[KEY_SERVER] AES-256-GCM multicast at epoch=1, delivered to 8 members.
+[CLIENT_1] AES-GCM DECRYPT OK: "Thong bao moi - duoc phep sau khi gia nhap".
+[CLIENT_2] AES-GCM DECRYPT OK: "Thong bao moi - duoc phep sau khi gia nhap".
+[CLIENT_4] AES-GCM DECRYPT OK: "Thong bao moi - duoc phep sau khi gia nhap".
+[CLIENT_8] AES-GCM DECRYPT OK: "Thong bao moi - duoc phep sau khi gia nhap".
+[CLIENT_5] AES-GCM DECRYPT OK: "Thong bao moi - duoc phep sau khi gia nhap".
+[CLIENT_6] AES-GCM DECRYPT OK: "Thong bao moi - duoc phep sau khi gia nhap".
+[CLIENT_7] AES-GCM DECRYPT OK: "Thong bao moi - duoc phep sau khi gia nhap".
+[CLIENT_3] AES-GCM DECRYPT OK: "Thong bao moi - duoc phep sau khi gia nhap".
+
+[DEMO 4] Client 7 LEAVE -> revoke keys and multicast again.
+[KEY_SERVER] CLIENT_7 LEAVE: h=3, encrypted blocks=5 (d*h=6 upper bound), TCP recipients=7.
+[KEY_SERVER] LEAVE REKEY node=7, encrypted under child=15
+[KEY_SERVER] LEAVE REKEY node=3, encrypted under child=6
+[KEY_SERVER] LEAVE REKEY node=3, encrypted under child=7
+[KEY_SERVER] LEAVE REKEY node=1, encrypted under child=2
+[KEY_SERVER] LEAVE REKEY node=1, encrypted under child=3
+[CLIENT_1] REKEY LEAVE: updated path nodes [1], epoch=2.
+[CLIENT_5] REKEY LEAVE: updated path nodes [3, 1], epoch=2.
+[CLIENT_7] LEAVE confirmed. Old group keys retained only for demonstration.
+[CLIENT_8] REKEY LEAVE: updated path nodes [7, 3, 1], epoch=2.
+[CLIENT_6] REKEY LEAVE: updated path nodes [3, 1], epoch=2.
+[CLIENT_3] REKEY LEAVE: updated path nodes [1], epoch=2.
+[CLIENT_2] REKEY LEAVE: updated path nodes [1], epoch=2.
+[CLIENT_4] REKEY LEAVE: updated path nodes [1], epoch=2.
+[ABAC_ENGINE] ALLOW member=CLIENT_1 role=Publisher action=SEND time=10:00
+[KEY_SERVER] AES-256-GCM multicast at epoch=2, delivered to 7 members.
+[CLIENT_1] AES-GCM DECRYPT OK: "Noi dung bi mat - sau khi CLIENT_7 roi nhom".
+[CLIENT_3] AES-GCM DECRYPT OK: "Noi dung bi mat - sau khi CLIENT_7 roi nhom".
+[CLIENT_2] AES-GCM DECRYPT OK: "Noi dung bi mat - sau khi CLIENT_7 roi nhom".
+[CLIENT_6] AES-GCM DECRYPT OK: "Noi dung bi mat - sau khi CLIENT_7 roi nhom".
+[CLIENT_5] AES-GCM DECRYPT OK: "Noi dung bi mat - sau khi CLIENT_7 roi nhom".
+[CLIENT_4] AES-GCM DECRYPT OK: "Noi dung bi mat - sau khi CLIENT_7 roi nhom".
+[CLIENT_8] AES-GCM DECRYPT OK: "Noi dung bi mat - sau khi CLIENT_7 roi nhom".
+[SECURITY] Departed member attempts to read NEW encrypted multicast:
+[CLIENT_7] AES-GCM tag rejected: cannot decrypt ciphertext from epoch 2.
+
+[DEMO 5] ABAC: Viewer role cannot publish.
+[ABAC_ENGINE] DENY member=CLIENT_2 role=Viewer action=SEND time=10:00
+[ABAC_ENGINE] Viewer -> DENIED.
+
+[DEMO 6] ABAC: Publisher blocked outside permitted time.
+[SYSTEM] Setting SERVER-SIDE simulated time to 19:00 for reproducible lab demo.
+[ABAC_ENGINE] Server demo time set to 19:00
+[ABAC_ENGINE] DENY member=CLIENT_1 role=Publisher action=SEND time=19:00
+[ABAC_ENGINE] Publisher at 19:00 -> DENIED.
+
+[SUMMARY] All required demonstrations completed successfully.
+[NOTE] Local educational simulator: bootstrap TCP is not TLS; simulated server time.

@@ -1,0 +1,20 @@
+LAB 10 — SECURE GROUP MULTICAST VÀ ABAC
+
+Nhấp đúp run.bat trong thư mục Lab10. Cần Python 3.10 trở lên.
+Nếu thiếu cryptography, chương trình sẽ dùng pip để cài trong lần chạy đầu.
+
+Quan sát sáu tình huống trong CMD. CLIENT_8 tham gia sau tin đầu tiên,
+CLIENT_7 rời nhóm trước tin cuối. Mỗi lần đổi thành viên, server thay
+khóa trên cây LKH. CLIENT_8 chỉ đọc được tin từ lúc tham gia và
+CLIENT_7 chỉ đọc được tin trước khi rời nhóm.
+
+Đối chiếu slide 12 và 39 với h = 3. JOIN tạo 3 khối mã hóa bằng khóa cũ.
+LEAVE dùng tối đa 6 khối. Khi CLIENT_7 rời đi, một lá trống nên chỉ cần
+5 khối. Số khối khóa khác nhau tăng theo O(log N). Chương trình mô phỏng
+multicast qua TCP nên vẫn gửi một bản tới mỗi thành viên được nhận.
+
+ABAC từ chối quyền gửi của Viewer và chặn Publisher lúc 19:00.
+Thời gian được mô phỏng tại server.
+
+Nhấn phím bất kỳ để đóng cửa sổ sau khi chạy xong.
+Tệp console_trace.txt lưu một lần chạy mẫu để đối chiếu.
