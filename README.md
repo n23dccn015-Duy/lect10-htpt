@@ -1,7 +1,7 @@
 # Chương 10 · Cơ chế an toàn thông tin
 
 **Khoa Công nghệ Thông tin 2**<br>
-Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố Hồ Chí Minh<br>
+Học viện Công nghệ Bưu chính Viễn thông - Thành phố Hồ Chí Minh<br>
 **Học phần** INT1405 Hệ thống Phân tán<br>
 **Sinh viên** Nguyễn Ngọc Duy · **Mã SV** N23DCCN015<br>
 **Email trường** n23dccn015@student.ptithcm.edu.vn
@@ -16,20 +16,35 @@ Quản lý nhóm tám client bằng cây LKH nhị phân. Thay khóa khi thành 
 
 1. Cài Python 3.10 trở lên và kiểm tra bằng `python --version`. Nếu thiếu thư viện, `run.bat` sẽ cài các gói trong [requirements.txt](Lab10/code/requirements.txt) bằng pip.
 2. Mở PowerShell tại thư mục `lect10-htpt` và chạy `.\Lab10\run.bat`. Bạn cũng có thể nhấp đúp vào [run.bat](Lab10/run.bat) trong File Explorer.
-3. Đọc kết quả trong cửa sổ lệnh. Khi kịch bản hoàn tất, nhấn phím bất kỳ để đóng cửa sổ.
+3. Khi kịch bản kết thúc, nhấn phím bất kỳ để đóng cửa sổ.
 
-Để chạy trực tiếp từ `lect10-htpt`, dùng hai lệnh sau.
+### Giải thích lệnh chạy
+
+`run.bat` kiểm tra `cryptography` rồi gọi `code\main.py`. Chương trình chạy server quản lý cây khóa LKH và kết nối bảy client ban đầu. Các bước `DEMO 1` đến `DEMO 6` chạy liên tiếp để so sánh quyền đọc trước và sau khi đổi thành viên.
+
+### Chạy trực tiếp bằng Python
 
 ```powershell
 python -m pip install -r .\Lab10\code\requirements.txt
 python -X utf8 -u .\Lab10\code\main.py
 ```
 
+`python -m pip install -r` cài các thư viện liệt kê trong `requirements.txt`. Cờ `-X utf8` bật chế độ UTF-8 và `-u` hiển thị log ngay khi chương trình ghi ra.
+
+## Tình huống demo
+
+| Bước | Tình huống | Dấu hiệu trong log |
+| --- | --- | --- |
+| 1 | Publisher gửi tin khi nhóm có 7 thành viên | Các client nhận được `AES-GCM DECRYPT OK`. |
+| 2 | CLIENT_8 gia nhập | Server tạo 3 khối thay khóa. CLIENT_8 thử đọc tin cũ và nhận `AES-GCM tag rejected`. |
+| 3 | Publisher gửi tin mới | Cả 8 client đọc được nội dung. |
+| 4 | CLIENT_7 rời nhóm | Server tạo 5 khối thay khóa. CLIENT_7 thử đọc tin mới và nhận `AES-GCM tag rejected`. |
+| 5 | Viewer yêu cầu gửi tin | ABAC trả `DENIED` vì sai vai trò. |
+| 6 | Publisher yêu cầu gửi lúc 19:00 | ABAC trả `DENIED` vì ngoài khung giờ 08:00–18:00. |
+
 ## Kết quả chạy
 
-Bảy client kết nối ban đầu. Khi CLIENT_8 gia nhập, server đổi khóa ở 3 mức và tạo 3 khối mã hóa. CLIENT_8 đọc được tin mới nhưng bị từ chối khi thử đọc tin cũ. Khi CLIENT_7 rời nhóm, server tạo 5 khối thay khóa. CLIENT_7 không giải mã được tin sau khi rời nhóm.
-
-Chỉ Publisher được gửi từ 08:00 đến 18:00 theo đồng hồ mô phỏng. Server từ chối Viewer và từ chối Publisher lúc 19:00. Số khối khóa phân biệt tăng theo O(log N). Server mô phỏng multicast bằng các kết nối TCP riêng nên số lượt chuyển tiếp tăng theo O(N).
+Log xác nhận thay khóa ở 3 mức của cây LKH và kết thúc bằng `All required demonstrations completed successfully`. Số khối khóa phân biệt tăng theo O(log N). Server mô phỏng multicast bằng các kết nối TCP riêng nên số lượt chuyển tiếp tăng theo O(N).
 
 ## Ảnh chụp màn hình
 
