@@ -10,26 +10,7 @@ Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố 
 
 Quản lý nhóm tám client bằng cây LKH nhị phân. Thay khóa khi thành viên gia nhập hoặc rời nhóm, mã hóa thông điệp bằng AES-256-GCM với khóa gốc. Kiểm tra chủ thể, hành động và thời gian bằng ABAC. Ghi nhận số khối thay khóa và kiểm chứng quyền đọc tin cũ, tin mới.
 
-[Mã nguồn](Lab10/code/) · [Nhật ký chạy](Lab10/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.docx) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.docx)
-
-<details>
-<summary>Đề bài gốc và tiêu chí chấm · Nhóm 2, dòng 9 trong bảng giao bài</summary>
-
-**Secure Group Multicast & ABAC Policy Simulator**<br>
-Python, Java, or Go (Sockets + AES-GCM)
-
-Key Controller managing LKH binary tree across 8 multicast clients (O(log N) Join/Leave), AES-256-GCM, and ABAC engine.
-
-Key Server & client code, forward/backward secrecy verification trace, design report.
-
-- LKH Binary Tree & Rekeying Logic (35%): Implements O(log N) Join (Forward Secrecy) and Leave (Backward Secrecy) rekeying.
-- AES Multicast Encryption & Decryption (30%): Encrypts multicast payloads using AES-256-GCM with active root group key.
-- ABAC Policy Engine Evaluation (25%): Enforces Subject, Action, and Time attributes before dispatching messages.
-- Code Structure & Design Report (10%): Clean socket/tree implementation and verification checklist report.
-
-</details>
-
-Nội dung thực hành theo tài liệu Lecture 10, trang 41–45 của tệp PDF.
+[Mã nguồn](Lab10/code/) · [Nhật ký chạy](Lab10/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.pdf) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.pdf)
 
 ## Cài đặt và chạy
 
